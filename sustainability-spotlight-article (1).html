@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Building Greener Together — Sustainability Spotlight</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 18px; }
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-weight: 300;
+    background: #faf9f7;
+    color: #1a1a18;
+    line-height: 1.75;
+  }
+
+  /* Top bar */
+  .topbar {
+    background: #1a2e1a;
+    color: #d4e8c2;
+    text-align: center;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 10px 0;
+  }
+
+  /* Nav */
+  nav {
+    border-bottom: 1px solid #ddd;
+    background: #faf9f7;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2.5rem;
+    height: 64px;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #1a2e1a;
+    text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+  .nav-logo span { color: #4a8c3f; }
+  .nav-links {
+    display: flex;
+    gap: 1.8rem;
+    list-style: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .nav-links a { color: #555; text-decoration: none; }
+  .nav-links a:hover { color: #1a2e1a; }
+  .nav-pill {
+    background: #1a2e1a;
+    color: #d4e8c2 !important;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-weight: 500 !important;
+  }
+
+  /* Hero */
+  .hero {
+    background: #1a2e1a;
+    color: #e8f0e0;
+    padding: 4rem 2.5rem 3.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%234a8c3f' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    opacity: 1;
+  }
+  .hero-inner { max-width: 760px; margin: 0 auto; position: relative; }
+  .hero-tag {
+    display: inline-block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #8dc97f;
+    border: 1px solid #4a8c3f;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 1.4rem;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.7rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: #f0f7e8;
+    margin-bottom: 1.1rem;
+  }
+  .hero-deck {
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: #b8d4a8;
+    line-height: 1.65;
+    margin-bottom: 2rem;
+    font-style: italic;
+  }
+  .hero-meta {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem;
+    color: #7aaa6a;
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .hero-meta span { display: flex; align-items: center; gap: 6px; }
+
+  /* Article layout */
+  .article-wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 3rem 2rem 4rem;
+  }
+
+  /* Featured image area */
+  .feature-visual {
+    margin: 0 0 2.5rem;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .feature-visual figcaption {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.72rem;
+    color: #888;
+    margin-top: 6px;
+    font-style: normal;
+    letter-spacing: 0.02em;
+  }
+
+  /* Body text */
+  .body-text p {
+    margin-bottom: 1.4rem;
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+  .body-text a {
+    color: #2d6e24;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+  }
+  .body-text a:hover { color: #1a2e1a; }
+
+  /* Subheadings */
+  .body-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #1a2e1a;
+    margin: 2.2rem 0 0.8rem;
+    line-height: 1.3;
+  }
+
+  /* Pull quote */
+  .pull-quote {
+    border-left: 4px solid #4a8c3f;
+    padding: 1.2rem 1.5rem;
+    margin: 2rem 0;
+    background: #f0f7e8;
+    border-radius: 0 4px 4px 0;
+  }
+  .pull-quote p {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #2a4a22;
+    margin: 0 0 0.5rem !important;
+  }
+  .pull-quote cite {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.75rem;
+    color: #5a7a52;
+    font-style: normal;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  /* Data viz box */
+  .data-viz {
+    background: #fff;
+    border: 1px solid #dde8d8;
+    border-radius: 6px;
+    padding: 1.5rem;
+    margin: 2.2rem 0;
+  }
+  .data-viz-title {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #5a8c50;
+    margin-bottom: 0.5rem;
+  }
+  .data-viz-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #1a2e1a;
+    margin-bottom: 1.4rem;
+    line-height: 1.35;
+  }
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .bar-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem;
+    color: #444;
+    width: 130px;
+    flex-shrink: 0;
+    text-align: right;
+  }
+  .bar-track {
+    flex: 1;
+    height: 22px;
+    background: #eef4ea;
+    border-radius: 2px;
+    overflow: hidden;
+    position: relative;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    padding-left: 8px;
+  }
+  .bar-value {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: #fff;
+    white-space: nowrap;
+  }
+  .bar-value-outside {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: #444;
+    margin-left: 6px;
+    flex-shrink: 0;
+  }
+  .data-source {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.68rem;
+    color: #999;
+    margin-top: 1rem;
+  }
+
+  /* SDG badges */
+  .sdg-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 2rem 0;
+    align-items: center;
+  }
+  .sdg-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 4px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 500;
+  }
+  .sdg-num { font-size: 1.1rem; font-weight: 700; }
+  .sdg-label { line-height: 1.2; }
+
+  /* Conclusion box */
+  .conclusion-box {
+    background: #1a2e1a;
+    color: #d4e8c2;
+    padding: 2rem;
+    border-radius: 6px;
+    margin: 2.5rem 0;
+  }
+  .conclusion-box p {
+    font-size: 1rem;
+    line-height: 1.75;
+    margin-bottom: 0 !important;
+    color: #c8e0b4;
+  }
+  .conclusion-box strong { color: #8dc97f; }
+
+  /* Divider */
+  .divider {
+    width: 48px;
+    height: 3px;
+    background: #4a8c3f;
+    margin: 2.5rem 0;
+    border-radius: 2px;
+  }
+
+  /* Footnote / references */
+  .references {
+    border-top: 1px solid #ddd;
+    margin-top: 3rem;
+    padding-top: 2rem;
+  }
+  .references h3 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: 1rem;
+  }
+  .references ol {
+    padding-left: 1.2rem;
+  }
+  .references li {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 0.5rem;
+  }
+  .references li a { color: #2d6e24; }
+
+  /* Author */
+  .author-box {
+    border-top: 1px solid #ddd;
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+  .author-avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #4a8c3f;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 1.1rem;
+    color: #d4e8c2;
+    flex-shrink: 0;
+  }
+  .author-info p {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    color: #666;
+    line-height: 1.5;
+    margin: 0 !important;
+  }
+  .author-info strong { color: #1a2e1a; font-size: 0.88rem; display: block; margin-bottom: 2px; }
+
+  /* Word count badge */
+  .wc-badge {
+    display: inline-block;
+    background: #eef4ea;
+    color: #3a6e31;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-left: 8px;
+    letter-spacing: 0.04em;
+  }
+
+  @media (max-width: 640px) {
+    html { font-size: 16px; }
+    .hero h1 { font-size: 2rem; }
+    nav { padding: 0 1.2rem; }
+    .nav-links { display: none; }
+    .article-wrap { padding: 2rem 1.2rem 3rem; }
+    .bar-label { width: 90px; font-size: 0.72rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">Sustainability Spotlight &mdash; Science-based journalism for a changing world</div>
+
+<nav>
+  <a href="#" class="nav-logo">Sustainability <span>Spotlight</span></a>
+  <ul class="nav-links">
+    <li><a href="#">Climate</a></li>
+    <li><a href="#">Industry</a></li>
+    <li><a href="#">Cities</a></li>
+    <li><a href="#">Finance</a></li>
+    <li><a href="#" class="nav-pill">Subscribe</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">Industry &amp; Climate</div>
+    <h1>Building Greener Together: Why Net-Zero Steel Needs More Than Technology</h1>
+    <p class="hero-deck">Steel sits at the heart of construction's carbon crisis. The low-emission alternatives exist — and they're more affordable than the industry assumes. But deploying them at scale demands a radical rethinking of how the sector relates.</p>
+    <div class="hero-meta">
+      <span>&#128197; March 2026</span>
+      <span>&#128338; 8 min read <span class="wc-badge">~1,000 words</span></span>
+      <span>&#127807; Sustainability Spotlight</span>
+    </div>
+  </div>
+</header>
+
+<!-- ARTICLE BODY -->
+<main class="article-wrap">
+
+  <figure class="feature-visual">
+    <img
+      src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=80"
+      alt="Steel frame structure of a building under construction against a bright sky"
+      style="width:100%;display:block;height:340px;object-fit:cover;border-radius:4px;"
+    />
+    <figcaption>Steel frames account for approximately 25% of embodied carbon in a typical commercial building. Photo: Scott Blake / <a href="https://unsplash.com/photos/x-ghf9LjrVg" target="_blank">Unsplash</a> (free to use under Unsplash Licence)</figcaption>
+  </figure>
+
+  <div class="body-text">
+
+    <p>Walk past any construction site today and steel is everywhere — in the skeleton of a rising office tower, in the reinforced slabs of a hospital floor, in the girders of a bridge arching over a river. What you cannot see is the carbon trail that follows. The global construction industry accounts for <a href="https://www.mckinsey.com/capabilities/sustainability/our-insights/net-zero-steel-in-construction-the-way-forward">approximately 25% of global greenhouse gas emissions</a>, with roughly a third attributable to the construction process itself. Steel — the sector's most voracious appetite, consuming <a href="https://worldsteel.org/steel-topics/steel-facts/">more than half of all steel produced globally</a> — sits at the core of that footprint.</p>
+
+    <p>A <a href="https://www.mckinsey.com/capabilities/sustainability/our-insights/net-zero-steel-in-construction-the-way-forward">landmark 2022 report by McKinsey &amp; Company and the Energy Transitions Commission</a> sets out a striking possibility: the embodied carbon of a typical eight-storey commercial office building could be reduced by <strong>up to 70%</strong> using technologies that will be widely commercially available by 2030. The cost premium? A 10% uplift on green steel translates to just a <strong>1% increase in total building costs</strong> — far lower than most industry stakeholders assume.</p>
+
+    <p>So why is the transition moving so slowly? The answer lies not in the absence of technology, but in the absence of trust.</p>
+
+    <h2>A fragmented industry, a fractured transition</h2>
+
+    <p>To understand the real barrier to net-zero steel, we need to move beyond engineering and into organizational theory. The <em>relational-based view</em> (RBV), developed by <a href="https://doi.org/10.5465/amr.1998.1255632">Dyer and Singh in their foundational 1998 paper</a> in the <em>Academy of Management Review</em>, argues that firms derive their most durable competitive advantages not from internal resources alone, but from the quality of their <strong>inter-organizational relationships</strong>. These "relational rents" — value that neither party could generate in isolation — arise through shared assets, knowledge-exchange routines, and complementary capabilities built across supply chain partners.</p>
+
+    <p>In construction, this lens is revealing. McKinsey's analysis describes a value chain that is deeply fragmented — thousands of producers, distributors, fabricators, contractors, and developers operating in silos, with supply chains dominated by small manufacturers and limited information exchange. Most developers do not routinely track the embodied carbon of the steel they procure, because there are no universal standards, no widely adopted certification systems, and no shared tools embedded in procurement workflows.</p>
+
+    <div class="pull-quote">
+      <p>"Developers have only been focused on price."</p>
+      <cite>VP, General Contractor — quoted in McKinsey &amp; Company, 2022</cite>
+    </div>
+
+    <p>This is not a technology failure. It is a <em>relational failure</em>. When knowledge about carbon intensity cannot flow between steel producers and construction companies — when no shared language for "green steel" even exists — the system defaults to inertia. The McKinsey report confirms this: individual developers cannot measure what they do not track, and they do not track what the industry has not agreed to define.</p>
+
+    <!-- DATA VIZ -->
+    <div class="data-viz">
+      <div class="data-viz-title">Embodied Carbon Breakdown</div>
+      <div class="data-viz-headline">Where does carbon hide in a commercial office building?</div>
+
+      <div class="bar-row">
+        <div class="bar-label">Concrete</div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:37%;background:#2d6e24;">
+            <span class="bar-value">700 tCO₂</span>
+          </div>
+        </div>
+        <div class="bar-value-outside">37%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Steel</div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:25%;background:#4a8c3f;">
+            <span class="bar-value">470 tCO₂</span>
+          </div>
+        </div>
+        <div class="bar-value-outside">25%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Tiling &amp; flooring</div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:7%;background:#8dc97f;">
+            <span class="bar-value">130 tCO₂</span>
+          </div>
+        </div>
+        <div class="bar-value-outside">7%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Heavy equipment</div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:6%;background:#b4d4a0;">
+          </div>
+        </div>
+        <div class="bar-value-outside">6% &nbsp;(110 tCO₂)</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Transport</div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:5%;background:#b4d4a0;">
+          </div>
+        </div>
+        <div class="bar-value-outside">5% &nbsp;(90 tCO₂)</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Other</div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:20%;background:#d4e8c2;">
+          </div>
+        </div>
+        <div class="bar-value-outside">20%</div>
+      </div>
+      <div class="data-source">Source: McKinsey &amp; Company / Energy Transitions Commission (2022). Eight-storey commercial office building (~900m² footprint). Total baseline: ~1,880 tCO₂.</div>
+    </div>
+
+    <h2>Greening through relationship</h2>
+
+    <p>The relational-based view offers a constructive path forward. <a href="https://doi.org/10.5465/amr.1998.1255632">Dyer and Singh (1998)</a> identify four sources of relational rent: relation-specific assets, knowledge-sharing routines, complementary resource endowments, and effective governance mechanisms. Each maps directly onto what the green-steel transition requires.</p>
+
+    <p>Consider the concept of a <em>buyers' club</em> for near-zero-emissions steel — a coalition of developers, owners, operators, and large occupiers who collectively commit to purchasing green steel at a premium. This is a relational strategy par excellence. By aggregating demand signals, these actors de-risk investment in breakthrough technologies such as <strong>hydrogen-reduced direct reduced iron (H₂-DRI) electric arc furnaces (EAF)</strong>, which can achieve <a href="https://www.mckinsey.com/capabilities/sustainability/our-insights/net-zero-steel-in-construction-the-way-forward">less than 0.2 metric tons of CO₂ per metric ton of steel</a> — compared to 2.5 tCO₂/t for conventional blast furnaces. No single developer can move the needle alone. But a coordinated relational network can.</p>
+
+    <p><em>Offtake agreements</em> — long-term commitments by construction companies to purchase a defined share of a green steel mill's output — are another form of relational governance that reduces producer uncertainty and makes financing capital-intensive facilities more viable. McKinsey estimates that a greenfield H₂-DRI+EAF mill requires approximately <strong>$1.2 billion in capital expenditure</strong> and a 20–25% green premium sustained over 20 years to achieve commercial viability. Shared relational commitment between buyers and producers is what makes that equation work.</p>
+
+    <p>Scholars such as <a href="https://doi.org/10.1002/smj.499">Lavie (2006)</a> extend Dyer and Singh's framework to argue that firms embedded in rich inter-organizational networks can access "network resources" unavailable to isolated actors. In the green-steel context, this means access to joint knowledge about carbon measurement, shared credibility with investors, and collective bargaining power over technology providers — all of which are fundamentally relational assets.</p>
+
+    <h2>The SDG dimension: Partnerships as policy</h2>
+
+    <p>This challenge sits squarely within the United Nations' <a href="https://sdgs.un.org/goals">Sustainable Development Goals</a>. The SDGs most directly implicated form a coherent relational cluster:</p>
+
+    <div class="sdg-strip">
+      <div class="sdg-badge" style="background:#f0900a22;color:#a05a00;">
+        <div class="sdg-num" style="color:#f0900a;">9</div>
+        <div class="sdg-label">Industry, Innovation<br/>&amp; Infrastructure</div>
+      </div>
+      <div class="sdg-badge" style="background:#f99d2622;color:#8a5500;">
+        <div class="sdg-num" style="color:#f99d26;">11</div>
+        <div class="sdg-label">Sustainable<br/>Cities &amp; Communities</div>
+      </div>
+      <div class="sdg-badge" style="background:#3f7e4422;color:#1a4420;">
+        <div class="sdg-num" style="color:#3f7e44;">13</div>
+        <div class="sdg-label">Climate<br/>Action</div>
+      </div>
+      <div class="sdg-badge" style="background:#19486a22;color:#0c2d42;">
+        <div class="sdg-num" style="color:#19486a;">17</div>
+        <div class="sdg-label">Partnerships<br/>for the Goals</div>
+      </div>
+    </div>
+
+    <p>SDG 17 — Partnerships for the Goals — is, at its core, a relational mandate. It explicitly calls for cross-sector collaboration to achieve systemic change. In the construction value chain, this means bringing together steel producers, developers, institutional investors, and regulators around shared frameworks for measuring and reducing embodied carbon. Standardized <a href="https://buildingtransparency.org/">environmental product declarations (EPDs)</a> and life cycle assessments (LCAs), as recommended by McKinsey, function not just as technical tools but as <em>relational infrastructure</em> — reducing information asymmetry and enabling coordinated decision-making aligned with <a href="https://unfccc.int/process-and-meetings/the-paris-agreement">Paris Agreement pathways</a>.</p>
+
+    <p>Green-building rating systems such as <a href="https://www.usgbc.org/leed">LEED</a> and <a href="https://bregroup.com/products/breeam/">BREEAM</a> serve a similar relational function, acting as shared anchors that align expectations across buyers, builders, and financiers. LEED-certified office buildings in US Class A urban markets have achieved a <a href="https://www.mckinsey.com/capabilities/sustainability/our-insights/net-zero-steel-in-construction-the-way-forward">21.4% higher average market sales price per square foot</a> — a premium that reflects embedded relational trust in sustainability credentials.</p>
+
+    <h2>Five strategies, one relational logic</h2>
+
+    <p>McKinsey identifies five strategies to drive the green-steel agenda: agree on common standards; foster visibility into embodied carbon; unlock end-user demand; direct capital toward near-zero-emissions steel; and disseminate knowledge. Viewed through the relational-based view, each of these is not merely a policy lever — it is a <em>relationship-building mechanism</em>. Common standards reduce information asymmetry. Buyers' clubs create shared commitment. Capital formation guided by the <a href="https://sciencebasedtargets.org/">Science Based Targets initiative</a> embeds sustainability into investment relationships. Knowledge dissemination through conferences and roundtables is how relational capital is built at the industry level.</p>
+
+    <div class="divider"></div>
+
+    <div class="conclusion-box">
+      <p>The construction industry is not short of steel — nor of the technologies needed to green it. What it lacks is <strong>relational density</strong>: the shared commitments, common standards, and inter-firm trust that allow high-risk transitions to happen at scale. Green technologies could enable significant emissions reductions by 2030 and near-complete abatement by 2050. But progress is contingent on collaboration through the entire value chain, from the blast furnace to the building design studio. Steel has always bound our cities together. Now, the relationships between those who make it, buy it, and build with it must do the same.</p>
+    </div>
+
+  </div>
+
+  <!-- AUTHOR -->
+  <div class="author-box">
+    <div class="author-avatar">PL</div>
+    <div class="author-info">
+      <strong>Phat Lam Gia &mdash; Sustainability Spotlight</strong>
+      <p>Written for the unit on strategic management and sustainability. This article applies the relational-based view (Dyer &amp; Singh, 1998) to the decarbonization of the global steel and construction industry, with linkages to the UN Sustainable Development Goals.</p>
+    </div>
+  </div>
+
+  <!-- REFERENCES -->
+  <div class="references">
+    <h3>References &amp; Sources</h3>
+    <ol>
+      <li>McKinsey &amp; Company &amp; Energy Transitions Commission (2022). <em>Net-zero steel in construction: The way forward.</em></li>
+      <li>Dyer, J.H., &amp; Singh, H. (1998). The relational view: Cooperative strategy and sources of interorganizational competitive advantage. <em>Academy of Management Review, 23</em>(4), 660–679. <a href="https://doi.org/10.5465/amr.1998.1255632">doi.org/10.5465/amr.1998.1255632</a></li>
+      <li>Lavie, D. (2006). The competitive advantage of interconnected firms: An extension of the resource-based view. <em>Academy of Management Review, 31</em>(3), 638–658. <a href="https://doi.org/10.5465/amr.2006.21318922">doi.org/10.5465/amr.2006.21318922</a></li>
+      <li>Gulati, R. (1998). Alliances and networks. <em>Strategic Management Journal, 19</em>(4), 293–317. <a href="https://doi.org/10.1002/(SICI)1097-0266(199804)19:4%3C293::AID-SMJ982%3E3.0.CO;2-M">doi.org/10.1002/smj...</a></li>
+      <li>Barney, J. (1991). Firm resources and sustained competitive advantage. <em>Journal of Management, 17</em>(1), 99–120. <a href="https://doi.org/10.1177/014920639101700108">doi.org/10.1177/014920639101700108</a></li>
+      <li>D'Amico, B., Hart, J., &amp; Pomponi, F. (2021). Whole-life embodied carbon in multistory buildings. <em>Journal of Industrial Ecology, 25</em>(2). <a href="https://doi.org/10.1111/jiec.13110">doi.org/10.1111/jiec.13110</a></li>
+      <li>United Nations (2015). <em>Transforming our world: The 2030 Agenda for Sustainable Development.</em> <a href="https://sdgs.un.org/2030agenda">sdgs.un.org</a></li>
+      <li>World Steel Association (2022). Steel facts. <a href="https://worldsteel.org/steel-topics/steel-facts/">worldsteel.org</a></li>
+      <li>Science Based Targets initiative. (n.d.). <em>How it works.</em> <a href="https://sciencebasedtargets.org/how-it-works">sciencebasedtargets.org</a></li>
+      <li>Material Economics &amp; Energy Transitions Commission (2021). <em>Steeling demand: Mobilising buyers to bring net-zero steel to market before 2030.</em></li>
+    </ol>
+  </div>
+
+</main>
+
+</body>
+</html>
